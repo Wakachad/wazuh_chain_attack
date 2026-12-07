@@ -1,0 +1,44 @@
+# Configuration for the AI-based risk correlation engine.
+# All parameters here are experimental starting points (per README
+# sections 8-10) and should be tuned and justified in the thesis,
+# not treated as fixed universal values.
+
+paths:
+  wazuh_alerts_log: "/var/ossec/logs/alerts/alerts.json"
+  offset_file: "data/processed_offset.txt"
+  synthetic_events_file: "data/sample_events.json"
+  database_file: "data/incidents.db"
+
+correlation:
+  # Time window for Step 2 (temporal correlation), in minutes.
+  time_window_minutes: 15
+  # Minimum number of shared entity fields (user/host/source_ip/...)
+  # required to merge two events in Step 3 (entity correlation).
+  min_shared_entities: 1
+
+ml:
+  # IsolationForest contamination: expected proportion of anomalies.
+  contamination: 0.1
+  random_state: 42
+  # Below this many correlated groups, there isn't enough data to
+  # train a meaningful model; anomaly scores default to neutral (50).
+  min_training_samples: 8
+
+risk:
+  # R = 0.30*S + 0.25*C + 0.25*A + 0.20*P  (README section 10)
+  weights:
+    severity: 0.30
+    confidence: 0.25
+    asset_criticality: 0.25
+    progression: 0.20
+  # Risk level thresholds (0-100), to be validated experimentally.
+  thresholds:
+    low: 40
+    medium: 70
+
+# Asset criticality (A in the risk formula) is defined by this lab's
+# configuration, not an objective business-risk assessment.
+asset_criticality:
+  default: 50
+  by_host:
+    ubuntu-lab: 60
