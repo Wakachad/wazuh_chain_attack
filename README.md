@@ -614,18 +614,10 @@ def calculate_risk(severity, confidence,
 ------------------------------------------------------------------------
 
 ## 15. Официальные ресурсы
-
-1.  Wazuh Documentation: https://documentation.wazuh.com/current/
-2.  Wazuh Installation Guide:
-    https://documentation.wazuh.com/current/installation-guide/index.html
-3.  Wazuh Rules:
-    https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html
-4.  Wazuh Integrator:
-    https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html
-5.  MITRE ATT&CK: https://attack.mitre.org/
-6.  Scikit-learn Isolation Forest:
+1.  MITRE ATT&CK: https://attack.mitre.org/
+2.  Scikit-learn Isolation Forest:
     https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
-7.  SQLite Documentation: https://www.sqlite.org/docs.html
+3.  SQLite Documentation: https://www.sqlite.org/docs.html
 
 ------------------------------------------------------------------------
 
