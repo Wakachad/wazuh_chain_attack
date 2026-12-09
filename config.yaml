@@ -4,7 +4,7 @@
 # not treated as fixed universal values.
 
 paths:
-  wazuh_alerts_log: "/var/ossec/logs/alerts/alerts.json"
+  wazuh_alerts_log: "./data/alerts_from_docker.json"
   offset_file: "data/processed_offset.txt"
   synthetic_events_file: "data/sample_events.json"
   database_file: "data/incidents.db"
